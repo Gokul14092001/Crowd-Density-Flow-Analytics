@@ -2,7 +2,7 @@
 
 ## Detection Approach
 
-**YOLOv8n, fine-tuned on CrowdHuman, exported to ONNX.**
+**YOLOv8n, fine-tuned on VisDrone2019-DET, exported to ONNX.**
 
 YOLOv8n was chosen over density-map regression (CSRNet/MCNN) for two reasons. First, it gives explicit bounding boxes, so assigning each person to a zone is a simple foot-point (bottom-centre of bbox) polygon containment test — no integration over irregular regions required. Second, the same bounding boxes feed directly into the optical flow validation, making the flow vectors interpretable against known person positions.
 

@@ -54,11 +54,13 @@ Change `smoothing_alpha` (lower = smoother, slower reaction) and `alert_cooldown
 
 ## Fine-tuning (optional)
 
-Open `notebooks/training_summary.ipynb` in Google Colab (free T4 GPU), run all cells to fine-tune YOLOv8n on CrowdHuman, then download `best.pt` and run:
+Open `notebooks/training_summary.ipynb` in Google Colab (free T4 GPU), run all cells to fine-tune YOLOv8n on **VisDrone** (auto-downloaded, no login required), then download `best.onnx` and place it at `models/yolov8n.onnx`.
 
-```bash
-python export_model.py --weights best.pt
-```
+The pre-trained ONNX model (`models/yolov8n.onnx`) included in this repo was fine-tuned on VisDrone2019-DET and achieves:
+- mAP @ 0.50 : **0.282**
+- Precision   : **0.409**
+- Recall      : **0.312**
+- CPU FPS     : **7.6** (ONNX Runtime, 640×640)
 
 ## Libraries
 
