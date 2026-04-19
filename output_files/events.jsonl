@@ -1,0 +1,9 @@
+{"timestamp": 0.016683333333333335, "zone_name": "Entrance", "measured_count": 9.99, "threshold": 8, "adaptive": false}
+{"timestamp": 0.03336666666666667, "zone_name": "Main_Hall", "measured_count": 18.24, "threshold": 15, "adaptive": false}
+{"timestamp": 0.08341666666666667, "zone_name": "Exit", "measured_count": 8.16, "threshold": 8, "adaptive": false}
+{"timestamp": 10.026683333333335, "zone_name": "Entrance", "measured_count": 18.42, "threshold": 8, "adaptive": false}
+{"timestamp": 10.043366666666667, "zone_name": "Main_Hall", "measured_count": 28.36, "threshold": 15, "adaptive": false}
+{"timestamp": 10.093416666666668, "zone_name": "Exit", "measured_count": 16.56, "threshold": 8, "adaptive": false}
+{"timestamp": 20.036683333333336, "zone_name": "Entrance", "measured_count": 9.03, "threshold": 8, "adaptive": false}
+{"timestamp": 20.05336666666667, "zone_name": "Main_Hall", "measured_count": 19.28, "threshold": 15, "adaptive": false}
+{"timestamp": 20.103416666666668, "zone_name": "Exit", "measured_count": 14.56, "threshold": 8, "adaptive": false}

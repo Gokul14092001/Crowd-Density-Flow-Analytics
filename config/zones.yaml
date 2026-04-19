@@ -1,0 +1,48 @@
+# Zone configuration.
+# Polygon coordinates are NORMALIZED [0.0 - 1.0] relative to frame size,
+# so this file works with any video resolution without editing.
+
+zones:
+  - name: "Entrance"
+    color: [0, 255, 0]        # BGR green
+    polygon:
+      - [0.0,  0.0]
+      - [0.33, 0.0]
+      - [0.33, 1.0]
+      - [0.0,  1.0]
+    threshold: 8              # alert when smoothed count exceeds this
+
+  - name: "Main_Hall"
+    color: [0, 165, 255]      # BGR orange
+    polygon:
+      - [0.33, 0.0]
+      - [0.66, 0.0]
+      - [0.66, 1.0]
+      - [0.33, 1.0]
+    threshold: 15
+
+  - name: "Exit"
+    color: [0, 0, 255]        # BGR red
+    polygon:
+      - [0.66, 0.0]
+      - [1.0,  0.0]
+      - [1.0,  1.0]
+      - [0.66, 1.0]
+    threshold: 8
+
+# Smoothing: exponential moving average applied to raw counts per frame.
+# alpha=0.3 → recent frame counts for 30%, previous smoothed value for 70%.
+smoothing_alpha: 0.3
+
+# Alert cooldown: minimum seconds between repeated alerts for the same zone.
+alert_cooldown_seconds: 10
+
+# Bonus: Adaptive thresholds.
+# When enabled=true, the system watches the first `baseline_frames` frames
+# and automatically sets each zone's threshold to  mean + multiplier × std.
+# This overrides the manually configured threshold values above.
+adaptive_thresholds:
+  enabled: false           # set to true to activate
+  baseline_frames: 300     # ~10 seconds at 30 FPS
+  multiplier: 2.0          # mean + 2σ  ≈ top 2.5% of baseline density
+  min_threshold: 3         # never go below this
